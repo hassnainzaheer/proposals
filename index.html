@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gieens Interactive Presentation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.slide { display: none; }
+.slide.active { display: flex; }
+</style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center">
+
+<div id="presentation" class="w-full max-w-5xl p-6">
+
+  <!-- Slides -->
+  <section class="slide active flex-col items-center text-center gap-6">
+    <h1 class="text-4xl font-bold">Slide 1</h1>
+    <p class="text-slate-300 max-w-xl">Intro slide</p>
+    <div class="flex gap-4 mt-6">
+      <button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button>
+      <button onclick="window.location.href='https://www.gieens.com'" class="border border-white/20 px-6 py-3 rounded-lg">Contact Us</button>
+    </div>
+  </section>
+
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 2</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 3</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 4</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 5</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 6</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+  <section class="slide flex-col items-center text-center gap-6"><h1 class="text-4xl font-bold">Slide 7</h1><button class="next-btn bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Next</button></section>
+
+  <section class="slide flex-col items-center text-center gap-6">
+    <h1 class="text-4xl font-bold">Slide 8</h1>
+    <button onclick="window.location.href='https://www.gieens.com'" class="bg-emerald-400 text-black px-6 py-3 rounded-lg font-bold">Finish</button>
+  </section>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+document.querySelectorAll('.next-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    slides[current].classList.remove('active');
+    current++;
+    if (slides[current]) slides[current].classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
